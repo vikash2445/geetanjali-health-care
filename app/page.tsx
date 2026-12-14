@@ -130,20 +130,20 @@ export default function HomePage() {
             <div className="flex items-center gap-3 sm:gap-5">
               {/* ✅ Active Phone Link with Icon */}
               <a 
-                href="tel:+919653850035" 
+                href="tel:+919636363197" 
                 className="flex items-center gap-1.5 hover:text-emerald-400 transition-colors cursor-pointer"
               >
                 <Phone className="w-3.5 h-3.5 text-emerald-400" />
-                <span>+91 96538 50035</span>
+                <span>+91 96363 63197</span>
               </a>
               
               {/* ✅ Active Email Link */}
               <a 
-                href="mailto:info@geetanjalihealthcare.com" 
+                href="mailto:geetanjalihealthcare16@gmail.com" 
                 className="hidden sm:flex items-center gap-1.5 hover:text-emerald-400 transition-colors cursor-pointer"
               >
                 <Mail className="w-3.5 h-3.5 text-emerald-400" />
-                <span className="hidden md:inline">info@geetanjalihealthcare.com</span>
+                <span className="hidden md:inline">geetanjalihealthcare16@gmail.com</span>
                 <span className="md:hidden">Email Us</span>
               </a>
             </div>
@@ -221,7 +221,7 @@ export default function HomePage() {
 
                 {/* ✅ Active Emergency Call Card */}
                 <a 
-                  href="tel:+919653850035"
+                  href="tel:+919636363197"
                   className="absolute -bottom-5 sm:-bottom-7 left-2 sm:-left-8 bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl shadow-xl border border-slate-100 flex items-center gap-2 sm:gap-3 hover:shadow-2xl hover:border-emerald-300 transition-all cursor-pointer"
                 >
                   <div className="w-10 h-10 sm:w-12 sm:h-12 bg-rose-100 rounded-full flex items-center justify-center shrink-0">
@@ -229,7 +229,7 @@ export default function HomePage() {
                   </div>
                   <div>
                     <p className="text-[10px] sm:text-xs text-slate-400 font-medium">Emergency? Call</p>
-                    <p className="font-bold text-slate-900 text-sm sm:text-base">+91 96538 50035</p>
+                    <p className="font-bold text-slate-900 text-sm sm:text-base">+91 96363 63197</p>
                   </div>
                 </a>
 

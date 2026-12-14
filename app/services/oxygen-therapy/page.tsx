@@ -130,7 +130,7 @@ export default function OxygenTherapyPage() {
   ];
 
   const openWhatsApp = (message: string) => {
-    const phone = '919653850035';
+    const phone = '919636363197'; // Admin WhatsApp number
     const encodedMessage = encodeURIComponent(message);
     window.open(`https://wa.me/${phone}?text=${encodedMessage}`, '_blank');
   };
@@ -334,10 +334,10 @@ export default function OxygenTherapyPage() {
                   href="tel:+919653850035"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-emerald-700 rounded-xl font-semibold hover:bg-emerald-50 transition shadow-lg text-sm"
                 >
-                  <Phone className="w-4 h-4" /> +91 96538 50035
+                  <Phone className="w-4 h-4" /> +91 96363 63197
                 </a>
                 <a
-                  href="https://wa.me/919653850035"
+                  href="https://wa.me/919636363197"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-500/80 text-white rounded-xl font-semibold hover:bg-emerald-500 transition border border-emerald-300/40 text-sm"

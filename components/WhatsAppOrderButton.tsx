@@ -34,7 +34,7 @@ ${product.description ? `📝 *Description:* ${product.description}` : ''}
     `.trim());
 
     // Admin WhatsApp number (from env)
-    const adminNumber = process.env.NEXT_PUBLIC_ADMIN_WHATSAPP || '919876543210';
+    const adminNumber = process.env.NEXT_PUBLIC_ADMIN_WHATSAPP || '919636363197'; // Default number if not set
     
     // Open WhatsApp
     window.open(`https://wa.me/${adminNumber}?text=${message}`, '_blank');
