@@ -130,11 +130,11 @@ export default function HomePage() {
             <div className="flex items-center gap-3 sm:gap-5">
               {/* ✅ Active Phone Link with Icon */}
               <a 
-                href="tel:+919553850035" 
+                href="tel:+919653850035" 
                 className="flex items-center gap-1.5 hover:text-emerald-400 transition-colors cursor-pointer"
               >
                 <Phone className="w-3.5 h-3.5 text-emerald-400" />
-                <span>+91 95538 50035</span>
+                <span>+91 96538 50035</span>
               </a>
               
               {/* ✅ Active Email Link */}
@@ -221,7 +221,7 @@ export default function HomePage() {
 
                 {/* ✅ Active Emergency Call Card */}
                 <a 
-                  href="tel:+919553850035"
+                  href="tel:+919653850035"
                   className="absolute -bottom-5 sm:-bottom-7 left-2 sm:-left-8 bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl shadow-xl border border-slate-100 flex items-center gap-2 sm:gap-3 hover:shadow-2xl hover:border-emerald-300 transition-all cursor-pointer"
                 >
                   <div className="w-10 h-10 sm:w-12 sm:h-12 bg-rose-100 rounded-full flex items-center justify-center shrink-0">
@@ -229,7 +229,7 @@ export default function HomePage() {
                   </div>
                   <div>
                     <p className="text-[10px] sm:text-xs text-slate-400 font-medium">Emergency? Call</p>
-                    <p className="font-bold text-slate-900 text-sm sm:text-base">+91 95538 50035</p>
+                    <p className="font-bold text-slate-900 text-sm sm:text-base">+91 96538 50035</p>
                   </div>
                 </a>
 
@@ -459,8 +459,8 @@ export default function HomePage() {
                   {/* ✅ Active Phone Link */}
                   <li className="flex items-start gap-3">
                     <Phone className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-                    <a href="tel:+919553850035" className="hover:text-emerald-400 transition cursor-pointer">
-                      <p className="text-white font-medium">+91 95538 50035</p>
+                    <a href="tel:+919653850035" className="hover:text-emerald-400 transition cursor-pointer">
+                      <p className="text-white font-medium">+91 96538 50035</p>
                       <p className="text-xs mt-0.5">Emergency &amp; booking line</p>
                     </a>
                   </li>

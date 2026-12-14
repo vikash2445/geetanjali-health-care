@@ -166,10 +166,10 @@ export default function ServicesPage() {
                   <Calendar className="w-4 h-4" /> Book Consultation
                 </Link>
                 <a
-                  href="tel:+919553850035"
+                  href="tel:+919653850035"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-500/80 text-white rounded-xl font-semibold hover:bg-emerald-500 transition border border-emerald-300/40 text-sm"
                 >
-                  <Phone className="w-4 h-4" /> +91 95538 50035
+                  <Phone className="w-4 h-4" /> +91 96538 50035
                 </a>
               </div>
             </div>

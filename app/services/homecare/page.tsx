@@ -154,7 +154,7 @@ export default function HomecarePage() {
                     <Phone className="w-4 h-4" /> Book Service
                   </Link>
                   <a
-                    href="https://wa.me/919553850035"
+                    href="https://wa.me/919653850035"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white border-2 border-emerald-600 text-emerald-600 rounded-xl font-semibold hover:bg-emerald-50 transition text-sm"
@@ -308,13 +308,13 @@ export default function HomecarePage() {
               </p>
               <div className="flex flex-col sm:flex-row justify-center gap-3 mt-6">
                 <a
-                  href="tel:+919553850035"
+                  href="tel:+919653850035"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-emerald-700 rounded-xl font-semibold hover:bg-emerald-50 transition shadow-lg text-sm"
                 >
-                  <Phone className="w-4 h-4" /> +91 95538 50035
+                  <Phone className="w-4 h-4" /> +91 96538 50035
                 </a>
                 <a
-                  href="https://wa.me/919553850035"
+                  href="https://wa.me/919653850035"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-500/80 text-white rounded-xl font-semibold hover:bg-emerald-500 transition border border-emerald-300/40 text-sm"

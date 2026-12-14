@@ -1137,7 +1137,7 @@ export default function ProductsPage() {
           <div className="col">
             <h4>Support</h4>
             <ul>
-              <li><Phone className="w-3 h-3 icon" /> +91 98765 43210</li>
+              <li><Phone className="w-3 h-3 icon" /> +91 9653850035</li>
               <li><Mail className="w-3 h-3 icon" /> info@getanjaliproducts.com</li>
               <li><Globe className="w-3 h-3 icon" /> www.getanjaliproducts.com</li>
             </ul>

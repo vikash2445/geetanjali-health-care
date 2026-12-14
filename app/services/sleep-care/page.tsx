@@ -762,7 +762,7 @@ export default function SleepCarePage() {
             <Link href="/assessment" className="btn-white">
               <Calendar className="w-4 h-4" /> Book Sleep Study
             </Link>
-            <Link href="tel:+919876543210" className="btn-outline-white">
+            <Link href="tel:+919653850035" className="btn-outline-white">
               <Phone className="w-4 h-4" /> +91 9653850035
             </Link>
           </div>
