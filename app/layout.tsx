@@ -18,6 +18,10 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: 'Geetanjali Health Care - Better Care at Home',
   description: 'Advanced home healthcare services, sleep solutions and medical equipment support.',
+  // 👇 Yeh line add ki gayi hai (v=2 se browser ka purana cache toot jayega)
+  icons: {
+    icon: '/favicon.ico?v=2',
+  },
 };
 
 // ✅ Ensure this is a proper default export
