@@ -10,14 +10,14 @@ import {
   MessageCircle, Calendar, Package, Building,
   HeartPulse, Droplet, Sparkles, Leaf,
   Moon, ShoppingBag, ChevronRight,
-  Shield, Clock, Users, Award
+  Shield, Clock, Users, Award, Bed, Activity
 } from 'lucide-react';
 
-export default function OxygenTherapyPage() {
+export default function RentalServicesPage() {
   const { cartCount } = useCart();
   const [activeTab, setActiveTab] = useState<'rent' | 'buy'>('rent');
 
-  // Oxygen Rental Plans
+  // Rental Plans (Oxygen + Sleep + New Equipment)
   const rentalPlans = [
     {
       id: 1,
@@ -43,6 +43,17 @@ export default function OxygenTherapyPage() {
     },
     {
       id: 3,
+      name: 'Portable Oxygen Concentrator',
+      description: 'Lightweight & travel-friendly oxygen support',
+      features: ['Rechargeable Battery', 'Travel Friendly', '24x7 Support'],
+      daily: '₹600',
+      weekly: '₹3,600',
+      monthly: '₹9,000',
+      image: '/images/services/portable_oxygen_concentrator.png',
+      whatsappMessage: 'Hi Geetanjali Health Care,\n\nI want to book Portable Oxygen Concentrator on Rental.'
+    },
+    {
+      id: 4,
       name: 'CPAP Machine (Auto)',
       description: 'Automatic CPAP for Sleep Apnea treatment',
       features: ['Mask & accessories included', 'Free setup', '24x7 Support'],
@@ -53,7 +64,7 @@ export default function OxygenTherapyPage() {
       whatsappMessage: 'Hi Geetanjali Health Care,\n\nI want to book Auto CPAP Machine on Rental.'
     },
     {
-      id: 4,
+      id: 5,
       name: 'BiPAP Machine (ST Mode)',
       description: 'BiPAP ST for respiratory insufficiency',
       features: ['Mask & accessories included', '24x7 Support', 'Ideal for COPD'],
@@ -62,6 +73,39 @@ export default function OxygenTherapyPage() {
       monthly: '₹6,000',
       image: '/images/services/auto_bipap.jpg',
       whatsappMessage: 'Hi Geetanjali Health Care,\n\nI want to book BiPAP ST Machine on Rental.'
+    },
+    {
+      id: 6,
+      name: 'Trilogy Ventilator (Philips)',
+      description: 'Portable ventilator for home & ICU use',
+      features: ['Non-invasive & invasive support', '24x7 Technical Support', 'Trained technician setup'],
+      daily: '₹1,000',
+      weekly: '₹6,000',
+      monthly: '₹18,000',
+      image: '/images/services/trilogy-ventilator.jpg',
+      whatsappMessage: 'Hi Geetanjali Health Care,\n\nI want to book Trilogy Ventilator on Rental.'
+    },
+    {
+      id: 7,
+      name: 'Hospital Bed (Rental)',
+      description: 'Adjustable hospital bed for home care',
+      features: ['Height & backrest adjustment', 'Side rails included', 'Home delivery & setup'],
+      daily: '₹300',
+      weekly: '₹1,800',
+      monthly: '₹4,500',
+      image: '/images/services/hospital-bed.jpg',
+      whatsappMessage: 'Hi Geetanjali Health Care,\n\nI want to book Hospital Bed on Rental.'
+    },
+    {
+      id: 8,
+      name: 'Syringe Pump',
+      description: 'Accurate medication infusion for critical care',
+      features: ['Precise flow control', 'Audio-visual alarms', '24x7 Support'],
+      daily: '₹300',
+      weekly: '₹1,800',
+      monthly: '₹4,500',
+      image: '/images/services/syringe-pump.jpg',
+      whatsappMessage: 'Hi Geetanjali Health Care,\n\nI want to book Syringe Pump on Rental.'
     }
   ];
 
@@ -130,7 +174,7 @@ export default function OxygenTherapyPage() {
   ];
 
   const openWhatsApp = (message: string) => {
-    const phone = '919636363197'; // Admin WhatsApp number
+    const phone = '919636363197';
     const encodedMessage = encodeURIComponent(message);
     window.open(`https://wa.me/${phone}?text=${encodedMessage}`, '_blank');
   };
@@ -149,7 +193,7 @@ export default function OxygenTherapyPage() {
               <span className="text-slate-300">›</span>
               <Link href="/services" className="hover:text-emerald-600">Services</Link>
               <span className="text-slate-300">›</span>
-              <span className="text-slate-900 font-semibold">Oxygen Therapy</span>
+              <span className="text-slate-900 font-semibold">Rental Services</span>
             </div>
           </div>
         </div>
@@ -159,17 +203,16 @@ export default function OxygenTherapyPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
             <div className="text-center">
               <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-700 text-xs sm:text-sm font-semibold">
-                <HeartPulse className="w-3.5 h-3.5" />
-                Oxygen Therapy
+                <Package className="w-3.5 h-3.5" />
+                Rental Services
               </span>
               <h1 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
-                Breathe Better. <span className="text-emerald-600">Live Better.</span>
+                Medical Equipment on <span className="text-emerald-600">Rent</span>
               </h1>
               <p className="mt-2 text-sm sm:text-base text-slate-500 max-w-xl mx-auto">
-                Rent or buy oxygen concentrators, CPAP & BiPAP machines with complete support.
+                Oxygen concentrators, ventilators, hospital beds, syringe pumps aur more — flexible rental plans ke saath.
               </p>
 
-              {/* Trust indicators */}
               <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-4 text-xs sm:text-sm text-slate-600">
                 <span className="flex items-center gap-1.5">
                   <Shield className="w-4 h-4 text-emerald-600" /> Certified Equipment
@@ -185,7 +228,7 @@ export default function OxygenTherapyPage() {
           </div>
         </section>
 
-        {/* ===== SMALL RENT/BUY TOGGLE ===== */}
+        {/* ===== RENT/BUY TOGGLE ===== */}
         <section className="sticky top-0 z-30 bg-white border-b border-slate-100 shadow-sm">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3">
             <div className="flex justify-center">
@@ -220,7 +263,6 @@ export default function OxygenTherapyPage() {
         {/* ===== PRODUCTS GRID ===== */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
           
-          {/* Section Header */}
           <div className="mb-6">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
               {activeTab === 'rent' ? 'Rental Plans' : 'Buy Equipment'}
@@ -233,14 +275,12 @@ export default function OxygenTherapyPage() {
             </p>
           </div>
 
-          {/* Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {(activeTab === 'rent' ? rentalPlans : buyProducts).map((item) => (
               <div
                 key={item.id}
                 className="bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
-                {/* Image */}
                 <div className="relative h-44 sm:h-48 bg-slate-50 overflow-hidden">
                   <Image
                     src={item.image}
@@ -249,7 +289,6 @@ export default function OxygenTherapyPage() {
                     height={200}
                     className="w-full h-full object-contain p-6"
                   />
-                  {/* Tag */}
                   <span className={`absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold ${
                     activeTab === 'rent' 
                       ? 'bg-blue-100 text-blue-700' 
@@ -259,7 +298,6 @@ export default function OxygenTherapyPage() {
                   </span>
                 </div>
 
-                {/* Content */}
                 <div className="p-4 sm:p-5">
                   <h3 className="text-sm sm:text-base font-bold text-slate-900">
                     {item.name}
@@ -268,7 +306,6 @@ export default function OxygenTherapyPage() {
                     {item.description}
                   </p>
 
-                  {/* Features */}
                   <ul className="mt-3 space-y-1.5">
                     {item.features.slice(0, 3).map((f, i) => (
                       <li key={i} className="flex items-center gap-1.5 text-xs text-slate-600">
@@ -278,7 +315,6 @@ export default function OxygenTherapyPage() {
                     ))}
                   </ul>
 
-                  {/* Price Section */}
                   <div className="mt-4 pt-3 border-t border-slate-100">
                     {activeTab === 'rent' ? (
                       <div className="grid grid-cols-3 gap-1">
@@ -305,7 +341,6 @@ export default function OxygenTherapyPage() {
                     )}
                   </div>
 
-                  {/* WhatsApp Button */}
                   <button
                     onClick={() => openWhatsApp(item.whatsappMessage)}
                     className="w-full mt-3 flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1da851] text-white py-2.5 rounded-xl font-semibold text-sm transition-all"
@@ -319,7 +354,7 @@ export default function OxygenTherapyPage() {
           </div>
         </section>
 
-        {/* ===== SIMPLE CTA ===== */}
+        {/* ===== CTA ===== */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-8 sm:pb-12">
           <div className="relative overflow-hidden bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl sm:rounded-3xl p-6 sm:p-10 text-center text-white shadow-xl">
             <div className="relative">
@@ -331,7 +366,7 @@ export default function OxygenTherapyPage() {
               </p>
               <div className="flex flex-col sm:flex-row justify-center gap-3 mt-5">
                 <a
-                  href="tel:+919653850035"
+                  href="tel:+919636363197"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-emerald-700 rounded-xl font-semibold hover:bg-emerald-50 transition shadow-lg text-sm"
                 >
                   <Phone className="w-4 h-4" /> +91 96363 63197
@@ -349,7 +384,7 @@ export default function OxygenTherapyPage() {
           </div>
         </section>
 
-        {/* ===== SIMPLE FOOTER ===== */}
+        {/* ===== FOOTER ===== */}
         <footer className="bg-white border-t border-slate-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
             <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">

@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import Navbar from '@/components/Navbar';
@@ -9,33 +10,34 @@ import {
   Droplet, Activity, HeartPulse, ArrowRight, Star, ShieldCheck,
   Stethoscope, Truck, BadgeCheck, Headset, Calendar,
   CheckCircle2, Quote, ChevronRight, Ambulance, Users,
-  Award, Sparkles
+  Award, Sparkles, X
 } from 'lucide-react';
 
 export default function HomePage() {
   const { cartCount } = useCart();
+  const [showExpertModal, setShowExpertModal] = useState(false);
 
   const services = [
     {
       id: 1,
       title: 'Sleep Care & Sleep Study',
-      description: 'Advanced home sleep study & sleep apnea diagnosis with expert consultation.',
+      description: 'Ghar par advanced sleep study aur sleep apnea ka diagnosis, expert consultation ke saath.',
       icon: <Moon className="w-7 h-7" />,
-      href: '/services/sleep-care',
+      href: '/sleep-care',
       accent: 'bg-indigo-50 text-indigo-600',
     },
     {
       id: 2,
       title: 'CPAP / BiPAP Therapy',
-      description: 'Latest CPAP & BiPAP machines with mask fitting and ongoing therapy support.',
+      description: 'Latest CPAP & BiPAP machines, mask fitting aur ongoing therapy support.',
       icon: <Wind className="w-7 h-7" />,
-      href: '/services/sleep-care',
+      href: '/sleep-care',
       accent: 'bg-emerald-50 text-emerald-600',
     },
     {
       id: 3,
       title: 'Oxygen Therapy',
-      description: 'Oxygen concentrators & cylinders for home and hospital use, delivered fast.',
+      description: 'Ghar aur hospital ke liye oxygen concentrators & cylinders, fast delivery.',
       icon: <Droplet className="w-7 h-7" />,
       href: '/services/oxygen-therapy',
       accent: 'bg-sky-50 text-sky-600',
@@ -43,7 +45,7 @@ export default function HomePage() {
     {
       id: 4,
       title: 'Patient Monitoring',
-      description: 'Advanced patient monitors and health tracking devices with installation support.',
+      description: 'Advanced patient monitors aur health tracking devices, installation support ke saath.',
       icon: <Activity className="w-7 h-7" />,
       href: '/services/patient-monitoring',
       accent: 'bg-purple-50 text-purple-600',
@@ -51,7 +53,7 @@ export default function HomePage() {
     {
       id: 5,
       title: 'Ventilator / ICU at Home',
-      description: 'Complete ICU setup at home — ventilators, trained staff & 24x7 monitoring.',
+      description: 'Ghar par complete ICU setup — ventilators, trained staff aur 24x7 monitoring.',
       icon: <HeartPulse className="w-7 h-7" />,
       href: '/services/patient-monitoring',
       accent: 'bg-rose-50 text-rose-600',
@@ -59,7 +61,7 @@ export default function HomePage() {
     {
       id: 6,
       title: 'Homecare Services',
-      description: 'Nursing care, doctor visits, physiotherapy and elder care at your doorstep.',
+      description: 'Nursing care, doctor visits, physiotherapy aur elder care aapke doorstep par.',
       icon: <Heart className="w-7 h-7" />,
       href: '/services/homecare',
       accent: 'bg-amber-50 text-amber-600',
@@ -67,38 +69,38 @@ export default function HomePage() {
   ];
 
   const whyUs = [
-    { icon: <ShieldCheck className="w-6 h-6" />, title: 'Certified Equipment', desc: 'Genuine, medically certified devices from top brands.' },
-    { icon: <Headset className="w-6 h-6" />, title: '24x7 Expert Support', desc: 'Round-the-clock technical and clinical assistance.' },
-    { icon: <Truck className="w-6 h-6" />, title: 'Same-Day Delivery', desc: 'Fast delivery and professional installation at home.' },
-    { icon: <Stethoscope className="w-6 h-6" />, title: 'Doctor Supervised', desc: 'Treatment plans reviewed by qualified physicians.' },
-    { icon: <BadgeCheck className="w-6 h-6" />, title: 'Affordable Rental Plans', desc: 'Flexible monthly rental and purchase options.' },
-    { icon: <Users className="w-6 h-6" />, title: 'Trained Professionals', desc: 'Certified nurses and technicians for home care.' },
+    { icon: <ShieldCheck className="w-6 h-6" />, title: 'Certified Equipment', desc: 'Top brands ke genuine, medically certified devices.' },
+    { icon: <Headset className="w-6 h-6" />, title: '24x7 Expert Support', desc: 'Round-the-clock technical aur clinical assistance.' },
+    { icon: <Truck className="w-6 h-6" />, title: 'Same-Day Delivery', desc: 'Ghar par fast delivery aur professional installation.' },
+    { icon: <Stethoscope className="w-6 h-6" />, title: 'Doctor Supervised', desc: 'Treatment plans qualified physicians dwara review kiye jaate hain.' },
+    { icon: <BadgeCheck className="w-6 h-6" />, title: 'Affordable Rental Plans', desc: 'Flexible monthly rental aur purchase options.' },
+    { icon: <Users className="w-6 h-6" />, title: 'Trained Professionals', desc: 'Home care ke liye certified nurses aur technicians.' },
   ];
 
   const steps = [
-    { step: '01', title: 'Book Consultation', desc: 'Call us or book online — our experts understand your needs.' },
-    { step: '02', title: 'Get Assessment', desc: 'Doctor evaluation and sleep study at your home if needed.' },
-    { step: '03', title: 'Equipment Delivered', desc: 'Device delivered, installed and set up by our technicians.' },
-    { step: '04', title: 'Ongoing Care', desc: '24x7 support, follow-ups and therapy monitoring.' },
+    { step: '01', title: 'Book Consultation', desc: 'Call karein ya online book karein — hamare experts aapki zaroorat samjhenge.' },
+    { step: '02', title: 'Get Assessment', desc: 'Doctor evaluation aur zaroorat padne par ghar par sleep study.' },
+    { step: '03', title: 'Equipment Delivered', desc: 'Device delivered, installed aur set up by our technicians.' },
+    { step: '04', title: 'Ongoing Care', desc: '24x7 support, follow-ups aur therapy monitoring.' },
   ];
 
   const testimonials = [
     {
       name: 'Rajesh Kumar',
       role: 'CPAP Patient, Delhi',
-      quote: 'The team delivered my CPAP machine the same day and guided me through everything. My sleep quality has improved dramatically.',
+      quote: 'Team ne same day CPAP machine deliver ki aur sab kuch guide kiya. Meri sleep quality bahut improve ho gayi hai.',
       rating: 5,
     },
     {
       name: 'Sunita Sharma',
       role: 'Home ICU Care',
-      quote: 'They set up a complete ICU at home for my father. The nurses were caring and the support team was available 24x7. Forever grateful.',
+      quote: 'Unhone mere father ke liye ghar par complete ICU setup kiya. Nurses caring the aur support team 24x7 available tha. Forever grateful.',
       rating: 5,
     },
     {
       name: 'Amit Verma',
       role: 'Oxygen Therapy Patient',
-      quote: 'Very professional service. Oxygen concentrator arrived within hours and the rental plan was very affordable.',
+      quote: 'Bahut professional service. Oxygen concentrator kuch ghanton mein aa gaya aur rental plan bhi affordable tha.',
       rating: 5,
     },
   ];
@@ -128,7 +130,6 @@ export default function HomePage() {
         <div className="bg-slate-900 text-slate-300 text-xs sm:text-sm">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-3 sm:gap-5">
-              {/* ✅ Active Phone Link with Icon */}
               <a 
                 href="tel:+919636363197" 
                 className="flex items-center gap-1.5 hover:text-emerald-400 transition-colors cursor-pointer"
@@ -137,7 +138,6 @@ export default function HomePage() {
                 <span>+91 96363 63197</span>
               </a>
               
-              {/* ✅ Active Email Link */}
               <a 
                 href="mailto:geetanjalihealthcare16@gmail.com" 
                 className="hidden sm:flex items-center gap-1.5 hover:text-emerald-400 transition-colors cursor-pointer"
@@ -149,7 +149,7 @@ export default function HomePage() {
             </div>
             <span className="hidden lg:flex items-center gap-1.5 text-emerald-400 font-medium">
               <MapPin className="w-3.5 h-3.5" />
-              Serving Jaipur &amp; all Rajasthan
+              Jaipur &amp; all Rajasthan mein service available
             </span>
           </div>
         </div>
@@ -162,7 +162,6 @@ export default function HomePage() {
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-16">
             <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
 
-              {/* Left Content */}
               <div className="text-center lg:text-left">
                 <span className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-emerald-100/80 text-emerald-700 font-semibold text-xs sm:text-sm">
                   <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -171,12 +170,12 @@ export default function HomePage() {
 
                 <h1 className="mt-5 sm:mt-6 text-3xl sm:text-4xl lg:text-6xl font-bold leading-[1.15] sm:leading-[1.1] text-slate-900 tracking-tight">
                   Quality Healthcare,{' '}
-                  <span className="text-emerald-600">Delivered to Your Doorstep</span>
+                  <span className="text-emerald-600">Aapke Ghar Tak</span>
                 </h1>
 
                 <p className="mt-4 sm:mt-6 text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                  From sleep studies to ICU at home — trusted medical equipment,
-                  certified professionals and compassionate care for your family, 24x7.
+                  Sleep study se lekar ICU at home tak — trusted medical equipment,
+                  certified professionals aur aapke family ke liye compassionate care, 24x7.
                 </p>
 
                 <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mt-7 sm:mt-9 justify-center lg:justify-start">
@@ -207,7 +206,6 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Right Visual */}
               <div className="relative mt-8 lg:mt-0">
                 <div className="absolute -inset-2 sm:-inset-4 bg-gradient-to-tr from-emerald-200/60 to-indigo-100/60 rounded-[2rem] sm:rounded-[2.5rem] rotate-2" />
                 <Image
@@ -219,7 +217,6 @@ export default function HomePage() {
                   priority
                 />
 
-                {/* ✅ Active Emergency Call Card */}
                 <a 
                   href="tel:+919636363197"
                   className="absolute -bottom-5 sm:-bottom-7 left-2 sm:-left-8 bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl shadow-xl border border-slate-100 flex items-center gap-2 sm:gap-3 hover:shadow-2xl hover:border-emerald-300 transition-all cursor-pointer"
@@ -269,7 +266,7 @@ export default function HomePage() {
               Complete <span className="text-emerald-600">Home Healthcare</span> Services
             </h2>
             <p className="text-slate-500 mt-3 sm:mt-4 max-w-2xl mx-auto text-sm sm:text-lg px-2">
-              Everything your family needs — from diagnosis to equipment to ongoing care — all at home.
+              Aapke family ki har zaroorat — diagnosis se equipment tak aur ongoing care tak — sab kuch ghar par.
             </p>
           </div>
 
@@ -306,16 +303,16 @@ export default function HomePage() {
                   Care You Can <span className="text-emerald-600">Trust</span>, Support You Can Rely On
                 </h2>
                 <p className="text-slate-500 mt-3 sm:mt-4 leading-relaxed text-sm sm:text-base">
-                  We combine medical-grade equipment with compassionate service, so your loved ones
-                  receive hospital-quality care in the comfort of home.
+                  Hum medical-grade equipment ko compassionate service ke saath jodte hain,
+                  taaki aapke loved ones ko ghar par hi hospital-quality care mile.
                 </p>
                 <div className="mt-6 sm:mt-8">
-                  <Link
-                    href="/assessment"
+                  <button
+                    onClick={() => setShowExpertModal(true)}
                     className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800 transition text-sm sm:text-base"
                   >
                     Talk to an Expert <ChevronRight className="w-4 h-4" />
-                  </Link>
+                  </button>
                 </div>
               </div>
 
@@ -343,7 +340,7 @@ export default function HomePage() {
               Simple Process
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mt-3 sm:mt-4 tracking-tight">
-              Getting Care at Home is <span className="text-emerald-600">Easy</span>
+              Ghar Par Care Lena <span className="text-emerald-600">Easy Hai</span>
             </h2>
           </div>
 
@@ -436,8 +433,8 @@ export default function HomePage() {
                 <h4 className="font-semibold text-white mb-4 sm:mb-5">Our Services</h4>
                 <ul className="space-y-2.5 sm:space-y-3 text-sm">
                   {[
-                    { label: 'Sleep Study & Sleep Care', href: '/services/sleep-care' },
-                    { label: 'CPAP / BiPAP Therapy', href: '/services/sleep-care' },
+                    { label: 'Sleep Study & Sleep Care', href: '/sleep-care' },
+                    { label: 'CPAP / BiPAP Therapy', href: '/sleep-care' },
                     { label: 'Oxygen Therapy', href: '/services/oxygen-therapy' },
                     { label: 'Patient Monitoring', href: '/services/patient-monitoring' },
                     { label: 'ICU Setup at Home', href: '/services/patient-monitoring' },
@@ -456,7 +453,6 @@ export default function HomePage() {
               <div>
                 <h4 className="font-semibold text-white mb-4 sm:mb-5">Contact Us</h4>
                 <ul className="space-y-3 sm:space-y-4 text-sm">
-                  {/* ✅ Active Phone Link */}
                   <li className="flex items-start gap-3">
                     <Phone className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
                     <a href="tel:+919653850035" className="hover:text-emerald-400 transition cursor-pointer">
@@ -465,7 +461,6 @@ export default function HomePage() {
                     </a>
                   </li>
                   
-                  {/* ✅ Active Email Link */}
                   <li className="flex items-start gap-3">
                     <Mail className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
                     <a href="mailto:info@geetanjalihealthcare.com" className="hover:text-emerald-400 transition cursor-pointer break-all">
@@ -495,6 +490,70 @@ export default function HomePage() {
             </div>
           </div>
         </footer>
+
+        {/* ===== EXPERT CONSULT MODAL ===== */}
+        {showExpertModal && (
+          <div
+            className="fixed inset-0 z-[1200] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={() => setShowExpertModal(false)}
+          >
+            <div
+              className="bg-white rounded-3xl max-w-md w-full p-8 relative shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setShowExpertModal(false)}
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition"
+              >
+                <X className="w-5 h-5 text-slate-700" />
+              </button>
+
+              <div className="w-16 h-16 mx-auto bg-emerald-50 rounded-full flex items-center justify-center mb-4">
+                <Phone className="w-8 h-8 text-emerald-600" />
+              </div>
+
+              <h2 className="text-2xl font-bold text-slate-900 text-center">Talk to an Expert</h2>
+              <p className="text-sm text-slate-500 text-center mt-2 mb-6">
+                Apne sawalon ke liye humse direct baat karein. Neeche diye number par click karke call karein.
+              </p>
+
+              <div className="space-y-3">
+                <a
+                  href="tel:+919636363197"
+                  className="flex items-center gap-4 p-4 rounded-2xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 transition group"
+                >
+                  <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+                    <Phone className="w-5 h-5 text-emerald-600" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs text-slate-500 font-medium">Sleep Expert Helpline</p>
+                    <p className="text-base font-bold text-slate-900">+91 96363 63197</p>
+                  </div>
+                  <ArrowRight className="w-5 h-5 text-emerald-600 group-hover:translate-x-1 transition" />
+                </a>
+
+                <a
+                  href="tel:+919653850035"
+                  className="flex items-center gap-4 p-4 rounded-2xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 transition group"
+                >
+                  <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+                    <Phone className="w-5 h-5 text-emerald-600" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs text-slate-500 font-medium">Emergency &amp; Booking Line</p>
+                    <p className="text-base font-bold text-slate-900">+91 96538 50035</p>
+                  </div>
+                  <ArrowRight className="w-5 h-5 text-emerald-600 group-hover:translate-x-1 transition" />
+                </a>
+              </div>
+
+              <div className="flex items-center justify-center gap-2 mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500">
+                <Clock className="w-4 h-4 text-emerald-600" />
+                <span>24x7 available — Hindi &amp; English mein baat karein</span>
+              </div>
+            </div>
+          </div>
+        )}
 
       </main>
     </>

@@ -18,9 +18,57 @@ import {
   AlertCircle, BarChart
 } from 'lucide-react';
 
+// Sleep Study Levels Data
+const sleepStudyLevels = [
+  {
+    id: 'level3',
+    level: 'Level 3',
+    name: 'Home Sleep Apnea Test',
+    price: 3000,
+    tag: 'Basic Screening',
+    description: 'Sirf diagnosis ke liye. Breathing, airflow, oxygen levels aur heart rate monitor karta hai.',
+    includes: ['Diagnosis only', 'Breathing & airflow monitoring', 'Oxygen saturation', 'Heart rate'],
+    notIncludes: ['Brain activity (EEG)', 'CPAP titration'],
+    image: '/images/services/sleep-study-level3.jpg',
+    bestFor: 'Sleep apnea screening ke liye suitable',
+    color: 'bg-teal-50',
+    borderColor: 'border-teal-200',
+  },
+  {
+    id: 'level2',
+    level: 'Level 2',
+    name: 'Home Polysomnography (PSG)',
+    price: 4000,
+    tag: 'Detailed Diagnosis',
+    description: 'Diagnosis + sabhi probes. Level 1 jaisa hi parameters, lekin ghar par.',
+    includes: ['Diagnosis + all probes', 'Brain activity (EEG)', 'Eye & muscle monitoring', 'Heart rate & breathing', 'Oxygen saturation'],
+    notIncludes: ['CPAP titration'],
+    image: '/images/services/sleep-study-level2.jpg',
+    bestFor: 'Moderate sleep apnea diagnosis ke liye',
+    color: 'bg-blue-50',
+    borderColor: 'border-blue-200',
+  },
+  {
+    id: 'level1',
+    level: 'Level 1',
+    name: 'In-Lab PSG + Titration',
+    price: 5500,
+    tag: 'Gold Standard',
+    description: 'Diagnosis + Titration dono. Gold standard test, CPAP pressure bhi determine karta hai.',
+    includes: ['Diagnosis + Titration', 'Complete sleep analysis', 'Brain activity (EEG)', 'CPAP pressure titration', 'Technician monitored'],
+    notIncludes: [],
+    image: '/images/services/sleep-study-level1.jpg',
+    bestFor: 'Severe sleep apnea aur CPAP treatment ke liye',
+    color: 'bg-indigo-50',
+    borderColor: 'border-indigo-200',
+  },
+];
+
 export default function SleepCarePage() {
   const { cartCount } = useCart();
   const [selectedService, setSelectedService] = useState<number | null>(null);
+  const [showSleepStudyModal, setShowSleepStudyModal] = useState(false);
+  const [showConsultModal, setShowConsultModal] = useState(false);
 
   const services = [
     {
@@ -119,6 +167,21 @@ export default function SleepCarePage() {
   ];
 
   const selected = selectedService !== null ? services.find(s => s.id === selectedService) : null;
+
+  // WhatsApp number (apna number yahan daalein)
+  const WHATSAPP_NUMBER = '919636363197';
+
+  // Send to WhatsApp
+  const sendToWhatsApp = (level: typeof sleepStudyLevels[0]) => {
+    const message = `Hello Geetanjali Health Care,%0A%0A` +
+      `I want to book *${level.level} - ${level.name}*%0A` +
+      `Price: ₹${level.price}%0A` +
+      `Details: ${level.description}%0A%0A` +
+      `Please confirm my booking.`;
+    
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+    window.open(whatsappUrl, '_blank');
+  };
 
   return (
     <>
@@ -543,6 +606,306 @@ export default function SleepCarePage() {
           to { opacity: 1; transform: translateY(0); }
         }
 
+        /* ===== SLEEP STUDY MODAL ===== */
+        .sleep-study-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.5);
+          backdrop-filter: blur(4px);
+          z-index: 1100;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+          animation: fadeIn 0.3s ease;
+        }
+        .sleep-study-modal {
+          background: #ffffff;
+          border-radius: 28px;
+          max-width: 1000px;
+          width: 100%;
+          max-height: 90vh;
+          overflow-y: auto;
+          padding: 40px 48px;
+          position: relative;
+          box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+          animation: slideUp 0.3s ease;
+        }
+        .sleep-study-modal .close-btn {
+          position: absolute;
+          top: 20px;
+          right: 24px;
+          background: #f1f5f9;
+          border: none;
+          border-radius: 50%;
+          width: 40px;
+          height: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.2s;
+          color: #1e293b;
+        }
+        .sleep-study-modal .close-btn:hover {
+          background: #e2e8f0;
+          transform: rotate(90deg);
+        }
+        .sleep-study-modal h2 {
+          font-family: 'Playfair Display', serif;
+          font-size: 2rem;
+          font-weight: 700;
+          color: #0d1b2a;
+          margin-bottom: 8px;
+        }
+        .sleep-study-modal .subtitle {
+          font-size: 0.9rem;
+          color: #6b7280;
+          margin-bottom: 28px;
+        }
+        .sleep-levels-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
+        }
+        .sleep-level-card {
+          background: #f8fafc;
+          border: 2px solid #e8edf2;
+          border-radius: 20px;
+          padding: 24px;
+          transition: all 0.3s ease;
+          display: flex;
+          flex-direction: column;
+        }
+        .sleep-level-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        }
+        .sleep-level-card .level-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 0.75rem;
+          font-weight: 700;
+          padding: 6px 12px;
+          border-radius: 50px;
+          margin-bottom: 12px;
+          width: fit-content;
+        }
+        .sleep-level-card .level-name {
+          font-size: 1.1rem;
+          font-weight: 700;
+          color: #0d1b2a;
+          margin-bottom: 4px;
+        }
+        .sleep-level-card .level-desc {
+          font-size: 0.8rem;
+          color: #4a5568;
+          line-height: 1.5;
+          margin-bottom: 16px;
+        }
+        .sleep-level-card .price {
+          font-size: 2rem;
+          font-weight: 800;
+          color: #4f46e5;
+          margin-bottom: 16px;
+        }
+        .sleep-level-card .price span {
+          font-size: 0.9rem;
+          font-weight: 500;
+          color: #6b7280;
+        }
+        .sleep-level-card .includes-list {
+          list-style: none;
+          padding: 0;
+          margin-bottom: 20px;
+          flex: 1;
+        }
+        .sleep-level-card .includes-list li {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 0.8rem;
+          color: #334155;
+          padding: 5px 0;
+        }
+        .sleep-level-card .includes-list li .check-icon {
+          color: #22c55e;
+          flex-shrink: 0;
+        }
+        .sleep-level-card .includes-list li .x-icon {
+          color: #ef4444;
+          flex-shrink: 0;
+        }
+        .sleep-level-card .book-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          background: #4f46e5;
+          color: #fff;
+          padding: 12px 24px;
+          border-radius: 50px;
+          font-weight: 600;
+          font-size: 0.85rem;
+          border: none;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          width: 100%;
+          text-decoration: none;
+        }
+        .sleep-level-card .book-btn:hover {
+          background: #4338ca;
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px rgba(79, 70, 229, 0.25);
+        }
+        .sleep-level-card .book-btn.whatsapp {
+          background: #25D366;
+        }
+        .sleep-level-card .book-btn.whatsapp:hover {
+          background: #1da851;
+        }
+
+        /* ===== CONSULT MODAL ===== */
+        .consult-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.5);
+          backdrop-filter: blur(4px);
+          z-index: 1200;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+          animation: fadeIn 0.3s ease;
+        }
+        .consult-modal {
+          background: #ffffff;
+          border-radius: 28px;
+          max-width: 520px;
+          width: 100%;
+          padding: 40px 36px;
+          position: relative;
+          box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+          animation: slideUp 0.3s ease;
+          text-align: center;
+        }
+        .consult-modal .close-btn {
+          position: absolute;
+          top: 20px;
+          right: 24px;
+          background: #f1f5f9;
+          border: none;
+          border-radius: 50%;
+          width: 40px;
+          height: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.2s;
+          color: #1e293b;
+        }
+        .consult-modal .close-btn:hover {
+          background: #e2e8f0;
+          transform: rotate(90deg);
+        }
+        .consult-icon {
+          width: 72px;
+          height: 72px;
+          background: #eef2ff;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #4f46e5;
+          margin: 0 auto 16px;
+        }
+        .consult-modal h2 {
+          font-family: 'Playfair Display', serif;
+          font-size: 1.8rem;
+          font-weight: 700;
+          color: #0d1b2a;
+          margin-bottom: 8px;
+        }
+        .consult-sub {
+          font-size: 0.9rem;
+          color: #4a5568;
+          line-height: 1.6;
+          margin-bottom: 24px;
+        }
+        .consult-numbers {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          margin-bottom: 20px;
+        }
+        .consult-number-card {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          background: #f8fafc;
+          border: 1px solid #e8edf2;
+          border-radius: 16px;
+          padding: 16px 20px;
+          text-decoration: none;
+          transition: all 0.3s ease;
+        }
+        .consult-number-card:hover {
+          border-color: #4f46e5;
+          background: #eef2ff;
+          transform: translateY(-2px);
+        }
+        .num-icon {
+          width: 44px;
+          height: 44px;
+          background: #eef2ff;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #4f46e5;
+          flex-shrink: 0;
+        }
+        .num-info {
+          flex: 1;
+          text-align: left;
+        }
+        .num-label {
+          font-size: 0.75rem;
+          color: #6b7280;
+          font-weight: 500;
+          margin-bottom: 2px;
+        }
+        .num-value {
+          font-size: 1rem;
+          font-weight: 700;
+          color: #0d1b2a;
+        }
+        .num-arrow {
+          color: #4f46e5;
+          flex-shrink: 0;
+        }
+        .consult-hours {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          font-size: 0.8rem;
+          color: #6b7280;
+          padding-top: 16px;
+          border-top: 1px solid #f1f5f9;
+        }
+        .consult-hours svg {
+          color: #4f46e5;
+        }
+
         /* ===== BENEFITS ===== */
         .benefits-section {
           background: #eef2ff;
@@ -695,6 +1058,8 @@ export default function SleepCarePage() {
           transition: all 0.3s ease;
           text-align: center;
           justify-content: center;
+          border: none;
+          cursor: pointer;
         }
         .cta-section .btn-white:hover {
           transform: translateY(-2px);
@@ -805,6 +1170,8 @@ export default function SleepCarePage() {
           .footer-grid { grid-template-columns: 1fr 1fr; }
           .know-more-modal { padding: 30px 24px; }
           .know-more-modal .info-grid { grid-template-columns: 1fr; }
+          .sleep-study-modal { padding: 30px 24px; }
+          .sleep-levels-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 640px) {
@@ -821,6 +1188,9 @@ export default function SleepCarePage() {
           .cta-section .cta-buttons { align-items: center; }
           .hero-image-wrapper .floating-badge { left: 50%; transform: translateX(-50%); bottom: -10px; }
           .know-more-modal { padding: 24px 16px; }
+          .sleep-study-modal { padding: 24px 16px; }
+          .consult-modal { padding: 28px 20px; }
+          .consult-modal h2 { font-size: 1.5rem; }
         }
       `}</style>
 
@@ -862,12 +1232,18 @@ export default function SleepCarePage() {
               </div>
             </div>
             <div className="hero-buttons">
-              <Link href="/assessment" className="btn-primary">
+              <button 
+                className="btn-primary"
+                onClick={() => setShowSleepStudyModal(true)}
+              >
                 <Calendar className="w-4 h-4" /> Book Sleep Study
-              </Link>
-              <Link href="/contact" className="btn-secondary">
+              </button>
+              <button 
+                className="btn-secondary"
+                onClick={() => setShowConsultModal(true)}
+              >
                 <Users className="w-4 h-4" /> Consult Our Expert
-              </Link>
+              </button>
             </div>
           </div>
           <div className="hero-image-wrapper">
@@ -955,15 +1331,137 @@ export default function SleepCarePage() {
               </div>
               
               <div className="modal-cta">
-                <Link href="/assessment" className="btn-sm btn-sm-primary">
+                <button 
+                  className="btn-sm btn-sm-primary"
+                  onClick={() => {
+                    setSelectedService(null);
+                    setShowSleepStudyModal(true);
+                  }}
+                >
                   <Calendar className="w-4 h-4" /> Book This Service
-                </Link>
-                <Link href="/contact" className="btn-sm btn-sm-outline">
+                </button>
+                <button 
+                  className="btn-sm btn-sm-outline"
+                  onClick={() => {
+                    setSelectedService(null);
+                    setShowConsultModal(true);
+                  }}
+                >
                   <Users className="w-4 h-4" /> Consult Expert
-                </Link>
-                <Link href="tel:+919876543210" className="btn-sm btn-sm-outline" style={{ borderColor: '#d1d5db', color: '#4a5568' }}>
+                </button>
+                <Link href="tel:+919636363197" className="btn-sm btn-sm-outline" style={{ borderColor: '#d1d5db', color: '#4a5568' }}>
                   <Phone className="w-4 h-4" /> Call Now
                 </Link>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ===== SLEEP STUDY LEVELS MODAL ===== */}
+        {showSleepStudyModal && (
+          <div className="sleep-study-overlay" onClick={() => setShowSleepStudyModal(false)}>
+            <div className="sleep-study-modal" onClick={(e) => e.stopPropagation()}>
+              <button className="close-btn" onClick={() => setShowSleepStudyModal(false)}>
+                <X className="w-5 h-5" />
+              </button>
+              
+              <h2>Choose Your Sleep Study Level</h2>
+              <p className="subtitle">
+                Har level ka apna purpose hai. Apni symptoms ke hisaab se sahi level chunein.
+              </p>
+              
+              <div className="sleep-levels-grid">
+                {sleepStudyLevels.map((level) => (
+                  <div key={level.id} className="sleep-level-card">
+                    <span className={`level-badge ${level.color} ${level.borderColor}`}>
+                      {level.tag}
+                    </span>
+                    <div className="level-name">{level.level}</div>
+                    <div className="level-name" style={{ fontSize: '0.9rem', fontWeight: 600, color: '#4f46e5' }}>
+                      {level.name}
+                    </div>
+                    <p className="level-desc">{level.description}</p>
+                    <div className="price">
+                      ₹{level.price.toLocaleString('en-IN')}
+                    </div>
+                    
+                    <ul className="includes-list">
+                      {level.includes.map((item, i) => (
+                        <li key={i}>
+                          <CheckCircle className="w-4 h-4 check-icon" />
+                          {item}
+                        </li>
+                      ))}
+                      {level.notIncludes.map((item, i) => (
+                        <li key={i}>
+                          <X className="w-4 h-4 x-icon" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                    
+                    <button 
+                      className="book-btn whatsapp"
+                      onClick={() => sendToWhatsApp(level)}
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      Book on WhatsApp
+                    </button>
+                  </div>
+                ))}
+              </div>
+              
+              <p style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: '20px', textAlign: 'center' }}>
+                * Price includes home visit, device setup, and report. Report within 48 hours.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* ===== CONSULT EXPERT MODAL ===== */}
+        {showConsultModal && (
+          <div className="consult-overlay" onClick={() => setShowConsultModal(false)}>
+            <div className="consult-modal" onClick={(e) => e.stopPropagation()}>
+              <button className="close-btn" onClick={() => setShowConsultModal(false)}>
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="consult-icon">
+                <Phone className="w-8 h-8" />
+              </div>
+
+              <h2>Consult Our Sleep Expert</h2>
+              <p className="consult-sub">
+                Apne sleep issues ke baare mein expert se baat karein. Neeche diye number par direct call karein.
+              </p>
+
+              <div className="consult-numbers">
+                <a href="tel:+919636363197" className="consult-number-card">
+                  <div className="num-icon">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <div className="num-info">
+                    <div className="num-label">Sleep Expert Helpline</div>
+                    <div className="num-value">+91 96363 3197</div>
+                  </div>
+                  <ArrowRight className="w-5 h-5 num-arrow" />
+                </a>
+
+                <a href="tel:+919636363197" className="consult-number-card">
+                  <div className="num-icon">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <div className="num-info">
+                    <div className="num-label">Customer Support</div>
+                    <div className="num-value">+91 9653850035</div>
+                  </div>
+                  <ArrowRight className="w-5 h-5 num-arrow" />
+                </a>
+              </div>
+
+              <div className="consult-hours">
+                <Clock className="w-4 h-4" />
+                <span>Available 24x7 for your sleep care needs</span>
               </div>
             </div>
           </div>
@@ -1006,11 +1504,14 @@ export default function SleepCarePage() {
             </div>
           </div>
           <div className="cta-buttons">
-            <Link href="/assessment" className="btn-white">
+            <button 
+              className="btn-white"
+              onClick={() => setShowSleepStudyModal(true)}
+            >
               <Calendar className="w-4 h-4" /> Book Sleep Study
-            </Link>
-            <Link href="tel:+919876543210" className="btn-outline-white">
-              <Phone className="w-4 h-4" /> +91 98765 43210
+            </button>
+            <Link href="tel:+919636363197" className="btn-outline-white">
+              <Phone className="w-4 h-4" /> +91 96363 3197
             </Link>
           </div>
         </section>
