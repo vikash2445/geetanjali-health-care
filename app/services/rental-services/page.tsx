@@ -82,7 +82,7 @@ export default function RentalServicesPage() {
       daily: '₹1,000',
       weekly: '₹6,000',
       monthly: '₹18,000',
-      image: '/images/services/trilogy-ventilator.jpg',
+      image: '/images/trilogy-ventilator.jpg',
       whatsappMessage: 'Hi Geetanjali Health Care,\n\nI want to book Trilogy Ventilator on Rental.'
     },
     {
@@ -93,7 +93,7 @@ export default function RentalServicesPage() {
       daily: '₹300',
       weekly: '₹1,800',
       monthly: '₹4,500',
-      image: '/images/services/hospital-bed.jpg',
+      image: '/images/electric hospital bed.jpg',
       whatsappMessage: 'Hi Geetanjali Health Care,\n\nI want to book Hospital Bed on Rental.'
     },
     {
@@ -104,8 +104,19 @@ export default function RentalServicesPage() {
       daily: '₹300',
       weekly: '₹1,800',
       monthly: '₹4,500',
-      image: '/images/services/syringe-pump.jpg',
+      image: '/images/SYRINGE-PUMP.png',
       whatsappMessage: 'Hi Geetanjali Health Care,\n\nI want to book Syringe Pump on Rental.'
+    },
+    {
+      id: 9,
+      name: 'Patient Monitor',
+      description: 'Accurate medication infusion for critical care',
+      features: ['Precise flow control', 'Audio-visual alarms', '24x7 Support'],
+      daily: '₹200',
+      weekly: '₹1,200',
+      monthly: '₹3,000',
+      image: '/images/patient-monitor1.jpg',
+      whatsappMessage: 'Hi Geetanjali Health Care,\n\nI want to book Patient Monitor on Rental.'
     }
   ];
 
