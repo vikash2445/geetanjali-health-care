@@ -18,7 +18,7 @@ interface OrderDetails {
 }
 
 // Admin WhatsApp Number (with country code, no + sign)
-const ADMIN_WHATSAPP = '919876543210'; // Replace with actual admin number
+const ADMIN_WHATSAPP = '919636363197'; // Replace with actual admin number
 
 export function generateWhatsAppMessage(order: OrderDetails): string {
   const { customerName, customerPhone, items, total, address, customerEmail } = order;

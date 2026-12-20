@@ -243,52 +243,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ===== QUICK ACTIONS ===== */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 -mt-2 mb-10 sm:mb-12">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-            <a
-              href="tel:+919636363197"
-              className="flex items-center gap-3 bg-white border border-slate-100 rounded-2xl p-4 hover:shadow-lg hover:border-emerald-200 transition"
-            >
-              <div className="w-11 h-11 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 shrink-0">
-                <Phone className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-xs text-slate-500">Call for booking</p>
-                <p className="font-bold text-slate-900 text-sm">+91 96363 63197</p>
-              </div>
-            </a>
-
-            <a
-              href="https://wa.me/919636363197"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 bg-white border border-slate-100 rounded-2xl p-4 hover:shadow-lg hover:border-emerald-200 transition"
-            >
-              <div className="w-11 h-11 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 shrink-0">
-                <MessageCircle className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-xs text-slate-500">WhatsApp par book karein</p>
-                <p className="font-bold text-slate-900 text-sm">Chat Now</p>
-              </div>
-            </a>
-
-            <Link
-              href="/services/rental-services"
-              className="flex items-center gap-3 bg-white border border-slate-100 rounded-2xl p-4 hover:shadow-lg hover:border-emerald-200 transition"
-            >
-              <div className="w-11 h-11 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 shrink-0">
-                <Package className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-xs text-slate-500">Equipment on rent</p>
-                <p className="font-bold text-slate-900 text-sm">View Rental Plans</p>
-              </div>
-            </Link>
-          </div>
-        </section>
-
         {/* ===== SERVICES SECTION ===== */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
           <div className="text-center mb-8 sm:mb-10">
